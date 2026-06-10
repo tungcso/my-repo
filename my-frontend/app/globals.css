@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+:root {
+  --vv-bg: #f7f5f1;
+  --vv-ink: #1f2b27;
+  --vv-muted: #6a7b73;
+  --vv-card: #ffffff;
+  --vv-accent: #45655a;
+  --vv-accent-strong: #23463c;
+  --vv-accent-soft: #c7eadc;
+  --vv-ring: rgba(47, 93, 80, 0.2);
+  --vv-border: #e2e8e3;
+  --vv-search: #f9f9f7;
+  --vv-red: #9f403d;
+}
+
+@theme inline {
+  --color-background: var(--vv-bg);
+  --color-foreground: var(--vv-ink);
+  --font-sans: var(--font-vv-sans);
+  --font-display: var(--font-vv-display);
+}
+
+body {
+  background: linear-gradient(180deg, #f8f6f2 0%, #f2f6f3 55%, #edf3ef 100%);
+  color: var(--vv-ink);
+  font-family: var(--font-vv-sans);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.vv-fade-in {
+  animation: vv-fade-in 600ms ease both;
+}
+
+.vv-rise-in {
+  animation: vv-rise-in 700ms ease both;
+}
+
+.vv-delay-1 {
+  animation-delay: 80ms;
+}
+
+.vv-delay-2 {
+  animation-delay: 160ms;
+}
+
+.vv-delay-3 {
+  animation-delay: 240ms;
+}
+
+.vv-flip {
+  perspective: 1200px;
+}
+
+.vv-flip-inner {
+  transform-style: preserve-3d;
+  transition: transform 520ms ease;
+}
+
+.vv-flip[data-flipped="true"] .vv-flip-inner {
+  transform: rotateY(180deg);
+}
+
+.vv-flip-side {
+  backface-visibility: hidden;
+}
+
+.vv-flip-back {
+  transform: rotateY(180deg);
+}
+
+.vv-display {
+  font-family: var(--font-vv-display);
+}
+
+.vv-logo {
+  font-family: var(--font-vv-display);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.vv-highlight {
+  border-radius: 4px;
+  background: rgba(47, 93, 80, 0.18);
+  color: var(--vv-accent-strong);
+  padding: 0 2px;
+}
+
+.vv-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #dfe7e2;
+  outline: none;
+}
+
+.vv-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 999px;
+  background: var(--vv-accent-strong);
+  box-shadow: 0 6px 12px rgba(35, 70, 60, 0.2);
+}
+
+.vv-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: #dfe7e2;
+}
+
+.vv-range::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 999px;
+  border: none;
+  background: var(--vv-accent-strong);
+  box-shadow: 0 6px 12px rgba(35, 70, 60, 0.2);
+}
+
+@keyframes vv-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vv-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
